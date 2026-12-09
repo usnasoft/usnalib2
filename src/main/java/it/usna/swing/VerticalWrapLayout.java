@@ -101,8 +101,11 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 //	 * @param preferred should preferred size be calculated
 //	 * @return the dimension to layout the target container
 //	 */
-//	private Dimension layoutSize_(Container target, boolean preferred) {
+//	private Dimension layoutSize(Container target, boolean preferred) {
 //		synchronized (target.getTreeLock()) {
+//			if("CommandPalette".equals( target.getName())) {
+//				String x = ";";
+//			}
 //			Insets insets = target.getInsets();
 //
 //			Dimension dim;
@@ -186,6 +189,7 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 		}
 		
 		int nmembers = target.getComponentCount();
+		int numVisible = 0;
 		if(preferVericalScrolling) {
 			// Compute numbere of colums and rows (fixed width to max)
 			int[] heights = new int[nmembers];
@@ -198,6 +202,7 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 					if(d.width > maxWidth) {
 						maxWidth = d.width;
 					}
+					numVisible++;
 				}
 			}
 			if(maxWidth == 0 && hgap == 0) {
@@ -209,8 +214,8 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 			}
 			dim.width = columns * (maxWidth + hgap) + insets.left + insets.right + hgap;
 
-			int rows = nmembers / columns;
-			if(nmembers % columns > 0) {
+			int rows = numVisible / columns;
+			if(numVisible % columns > 0) {
 				rows++;
 			}
 			// Now find the hieght for all the comuns ang get the max
@@ -218,7 +223,7 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 			int comIndex = 0;
 			for(int col = 0; col < columns; col++) {
 				int h = 0;
-				for(int row = 0; row < rows && comIndex < nmembers; row++) {
+				for(int row = 0; row < rows && comIndex < numVisible; row++) {
 					h += heights[comIndex];
 					comIndex++;
 				}
