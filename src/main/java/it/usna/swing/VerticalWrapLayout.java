@@ -12,11 +12,12 @@ import javax.swing.SwingUtilities;
 
 /**
  *  VerticalFlowLayout subclass that fully supports wrapping of components.
- *  Note that if the panel is wrapped by a JScrollPane container the layout must be as in the example below:
+ *  Note that if the panel is wrapped by a JScrollPane container it need an ancestor before the layout ad set
+ *  as in the example below:
  *  <pre>
  *	JPanel panel = new JPanel();
  *	final JScrollPane scroll = new JScrollPane(panel);
- *	panel.setLayout(new VerticalWrapLayout(pensPalette, VerticalWrapLayout.VAlign.TOP, VerticalWrapLayout.HAlign.LEFT, 0, 0));
+ *	panel.setLayout(new VerticalWrapLayout(panel, VerticalWrapLayout.VAlign.TOP, VerticalWrapLayout.HAlign.LEFT, 0, 0));
  *	</pre>
  */
 public class VerticalWrapLayout extends VerticalFlowLayout {
@@ -92,6 +93,73 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 		return minimum;
 	}
 
+//	/**
+//	 * Returns the minimum or preferred dimension needed to layout the target
+//	 * container.
+//	 *
+//	 * @param target target to get layout size for
+//	 * @param preferred should preferred size be calculated
+//	 * @return the dimension to layout the target container
+//	 */
+//	private Dimension layoutSize_(Container target, boolean preferred) {
+//		synchronized (target.getTreeLock()) {
+//			Insets insets = target.getInsets();
+//
+//			Dimension dim;
+//			Container scrollPane = SwingUtilities.getAncestorOfClass(JScrollPane.class, target);
+//			if(scrollPane != null) {
+//				dim = scrollPane.getSize();
+//			} else {
+//				dim = target.getSize();
+//			}
+//			//  Each row must fit with the height allocated to the container.
+//			//  When the container height = 0, the preferred height of the container
+//			//  has not yet been calculated so lets ask for the maximum.
+//			if (dim.height == 0) {
+//				dim.height = Integer.MAX_VALUE;
+//			}
+//
+//			int nmembers = target.getComponentCount();
+//
+//			Dimension max = new Dimension(0, 0);
+//			for (int i = 0; i < nmembers; i++) {
+//				Component m = target.getComponent(i);
+//				if (m.isVisible()) {
+//					Dimension d = preferred ? m.getPreferredSize() : m.getMinimumSize();
+//					if(d.width > max.width) {
+//						max.width = d.width;
+//					}
+//					if(d.height > max.height) {
+//						max.height = d.height;
+//					}
+//				}
+//			}
+//			if(preferVericalScrolling) {
+//				int columns = (dim.width - hgap - insets.left - insets.right) / (max.width + hgap);
+//				if(columns == 0) {
+//					columns = 1;
+//				}
+//				dim.width = columns * (max.width + hgap) + insets.left + insets.right + hgap;
+//
+//				int rows = nmembers / columns;
+//				if(nmembers % columns > 0) {
+//					rows ++;
+//				}
+//				dim.height = rows * (max.height + vgap) + insets.top + insets.bottom + vgap;
+//			} else {
+//				int rows = (dim.height - vgap - insets.top - insets.bottom) / (max.height + hgap);
+//				if(rows == 0) {
+//					rows = 1;
+//				}
+//				dim.height = rows * (max.height + vgap) + insets.top + insets.bottom + vgap;
+//
+//				int columns = nmembers / rows;
+//				dim.width = columns * (max.width + hgap) + insets.left + insets.right + hgap;
+//			}
+//			return dim;
+//		}
+//	}
+	
 	/**
 	 * Returns the minimum or preferred dimension needed to layout the target
 	 * container.
@@ -101,25 +169,65 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 	 * @return the dimension to layout the target container
 	 */
 	private Dimension layoutSize(Container target, boolean preferred) {
-		synchronized (target.getTreeLock()) {
-			Insets insets = target.getInsets();
+		Insets insets = target.getInsets();
 
-			Dimension dim;
-			Container scrollPane = SwingUtilities.getAncestorOfClass(JScrollPane.class, target);
-			if(scrollPane != null) {
-				dim = scrollPane.getSize();
-			} else {
-				dim = target.getSize();
+		Dimension dim;
+		Container scrollPane = SwingUtilities.getAncestorOfClass(JScrollPane.class, target);
+		if(scrollPane != null) {
+			dim = scrollPane.getSize();
+		} else {
+			dim = target.getSize();
+		}
+		//  Each row must fit with the height allocated to the container.
+		//  When the container height = 0, the preferred height of the container
+		//  has not yet been calculated so lets ask for the maximum.
+		if (dim.height == 0) {
+			dim.height = Integer.MAX_VALUE;
+		}
+		
+		int nmembers = target.getComponentCount();
+		if(preferVericalScrolling) {
+			// Compute numbere of colums and rows (fixed width to max)
+			int[] heights = new int[nmembers];
+			int maxWidth = 0;
+			for (int i = 0; i < nmembers; i++) {
+				Component m = target.getComponent(i);
+				if (m.isVisible()) {
+					Dimension d = preferred ? m.getPreferredSize() : m.getMinimumSize();
+					heights[i] = d.height;
+					if(d.width > maxWidth) {
+						maxWidth = d.width;
+					}
+				}
 			}
-			//  Each row must fit with the height allocated to the container.
-			//  When the container height = 0, the preferred height of the container
-			//  has not yet been calculated so lets ask for the maximum.
-			if (dim.height == 0) {
-				dim.height = Integer.MAX_VALUE;
+			if(maxWidth == 0 && hgap == 0) {
+				maxWidth = 1;
 			}
+			int columns = (dim.width - hgap - insets.left - insets.right) / (maxWidth + hgap);
+			if(columns == 0) {
+				columns = 1;
+			}
+			dim.width = columns * (maxWidth + hgap) + insets.left + insets.right + hgap;
 
-			int nmembers = target.getComponentCount();
-
+			int rows = nmembers / columns;
+			if(nmembers % columns > 0) {
+				rows++;
+			}
+			// Now find the hieght for all the comuns ang get the max
+			int maxH = 0;
+			int comIndex = 0;
+			for(int col = 0; col < columns; col++) {
+				int h = 0;
+				for(int row = 0; row < rows && comIndex < nmembers; row++) {
+					h += heights[comIndex];
+					comIndex++;
+				}
+				if(h > maxH) {
+					maxH = h;
+				}
+			}
+			dim.height = maxH + (rows + 1) * vgap + insets.top + insets.bottom;
+		} else {
 			Dimension max = new Dimension(0, 0);
 			for (int i = 0; i < nmembers; i++) {
 				Component m = target.getComponent(i);
@@ -133,30 +241,16 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 					}
 				}
 			}
-			if(preferVericalScrolling) {
-				int columns = (dim.width - hgap - insets.left - insets.right) / (max.width + hgap);
-				if(columns == 0) {
-					columns = 1;
-				}
-				dim.width = columns * (max.width + hgap) + insets.left + insets.right + hgap;
-
-				int rows = nmembers / columns;
-				if(nmembers % columns > 0) {
-					rows ++;
-				}
-				dim.height = rows * (max.height + vgap) + insets.top + insets.bottom + vgap;
-			} else {
-				int rows = (dim.height - vgap - insets.top - insets.bottom) / (max.height + hgap);
-				if(rows == 0) {
-					rows = 1;
-				}
-				dim.height = rows * (max.height + vgap) + insets.top + insets.bottom + vgap;
-
-				int columns = nmembers / rows;
-				dim.width = columns * (max.width + hgap) + insets.left + insets.right + hgap;
+			int rows = (dim.height - vgap - insets.top - insets.bottom) / (max.height + hgap);
+			if(rows == 0) {
+				rows = 1;
 			}
-			return dim;
+			dim.height = rows * (max.height + vgap) + insets.top + insets.bottom + vgap;
+
+			int columns = nmembers / rows;
+			dim.width = columns * (max.width + hgap) + insets.left + insets.right + hgap;
 		}
+		return dim;
 	}
 
 	// Register the wrapping JScrollPane of the target to force target.revalidate() on JScrollPane resize
