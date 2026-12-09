@@ -102,40 +102,49 @@ public abstract class FreeView <M extends Model> extends JFrame implements View 
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 	}
 	
+	@Override
 	public void fireViewIconified() {
 		setTitle(getViewShortName());
 		controller.viewIconized(this);
 	}
 	
+	@Override
 	public void fireViewDeiconified() {
 		setTitle(getName());
 		controller.viewDeiconized(this);
 	}
 	
+	@Override
 	public void fireViewGainedFocus() {
 		controller.viewGainedFocus(this);
 	}
 	
+	@Override
 	public void fireViewLoosedFocus() {
 		controller.viewLoosedFocus(this);
 	}
 	
+	@Override
 	public void fireViewClosed() {
 		controller.viewClosed(this);
 	}
 	
+	@Override
 	public void setSelected(final boolean sel) {
 		super.toFront();
 	}
 	
+	@Override
 	public String getViewName() {
 		return model.getName();
 	}
 	
+	@Override
 	public String getViewShortName() {
 		return model.getShortName();
 	}
 	
+	@Override
 	public ImageIcon getIcon() {
 		if(viewIcon == null) {
 			viewIcon =  new ImageIcon(FreeView.class.getResource(DEF_ICON));
@@ -148,29 +157,35 @@ public abstract class FreeView <M extends Model> extends JFrame implements View 
 	 * and/or alter standard behaviour.
 	 * @return false: please don't close.
 	 */
+	@Override
 	public boolean close() {
 		dispose();
 		return true;
 	}
 	
+	@Override
 	public int getIdentifier() {
 		return uniqueId;
 	}
 	
+	@Override
 	public boolean isSelected() {
 		return this.isActive();
 	}
 	
+	@Override
 	public void setMaximum(final boolean maximize) {
 		final int oldState = getExtendedState();
 		final int newState = maximize ? (oldState | MAXIMIZED_BOTH) : oldState & ~MAXIMIZED_BOTH; 
 		super.setExtendedState(newState);
 	}
 	
+	@Override
 	public Window getDialogParent() {
 		return this;
 	}
 	
+	@Override
 	public void update(final Object sender, final Object msg) {
 	}
 }

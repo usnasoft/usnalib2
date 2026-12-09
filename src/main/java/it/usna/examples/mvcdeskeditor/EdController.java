@@ -76,6 +76,7 @@ public class EdController extends ControllerImpl<EdModel> {
 		return win;
 	}
 	
+	@Override
 	public void setActiveModel(final ModelViews<EdModel> mv) {
 		super.setActiveModel(mv);
 		if(currentActive != null) {

@@ -113,6 +113,7 @@ public class EdWindow extends FreeView<EdModel> {
 		model.saveModel(filename, jTextArea.getText());
 	}
 	
+	@Override
 	public void update(final Object sender, final Object msg) {
 		switch((Integer)msg) {
 		case EdModel.TITLE_CHANGED:
@@ -124,6 +125,7 @@ public class EdWindow extends FreeView<EdModel> {
 		}
 	}
 	
+	@Override
 	public boolean close() {
 		if (model.getModified()) {
 			if (JOptionPane.showConfirmDialog(this,

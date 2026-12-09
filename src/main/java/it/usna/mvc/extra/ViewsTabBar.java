@@ -1,8 +1,6 @@
 package it.usna.mvc.extra;
 
 import java.awt.Color;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -15,7 +13,6 @@ import javax.swing.JToolBar;
 import it.usna.mvc.view.View;
 
 public class ViewsTabBar extends JToolBar {
-
 	private static final long serialVersionUID = 1L;
 	private static final Color DEF_SEL_COLOR = Color.RED;
 	private static final Color DEF_UNSEL_COLOR = Color.BLACK;
@@ -58,11 +55,7 @@ public class ViewsTabBar extends JToolBar {
 		final JLabel label = new JLabel(view.getViewShortName());
 		viewButton.setLayout(new BoxLayout(viewButton, BoxLayout.X_AXIS));
 		viewButton.add(label);
-		viewButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent actionEvent) {
-				view.setSelected(true);
-			}
-		});
+		viewButton.addActionListener(actionEvent -> view.setSelected(true));
 		if(showIcon) {
 			label.setIcon(view.getIcon());
 		}
@@ -79,11 +72,7 @@ public class ViewsTabBar extends JToolBar {
 		closeButton.setBorderPainted(false);
 		closeButton.setMargin(new java.awt.Insets(0, 0, 0, 0));
 		closeButton.setContentAreaFilled(false);
-		closeButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent actionEvent) {
-				view.close();
-			}
-		});
+		closeButton.addActionListener(actionEvent -> view.close());
 		return closeButton;
 	}
 	

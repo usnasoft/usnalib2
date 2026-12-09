@@ -2,8 +2,6 @@ package it.usna.mvc.extra;
 
 import java.awt.Container;
 import java.awt.Cursor;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.Properties;
 
 import javax.swing.ButtonGroup;
@@ -72,32 +70,30 @@ public class LookAndFeelMenu extends JMenu {
 			if (currentLF != null && lfName.equals(currentLF.getName())) {
 				jMenuItem.setSelected(true);
 			}
-			jMenuItem.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent actionEvent) {
-					SwingUtilities.invokeLater(new Runnable() {
-						public void run() {
-							try {
-								setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-								UIManager.setLookAndFeel(lf.getClassName());
-								if (contr == null) { // There is a desktop frame
-									SwingUtilities.updateComponentTreeUI(baseContainer);
-								} else { // Not a desktop frame, cycle on all views
-									for (final ModelViews<?> mv : contr.getModelsViews()) {
-										for (final View view : mv.getViews()) {
-											if (view instanceof Container) {
-												SwingUtilities.updateComponentTreeUI((Container) view);
-											}
+			jMenuItem.addActionListener(actionEvent -> {
+				SwingUtilities.invokeLater(new Runnable() {
+					public void run() {
+						try {
+							setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+							UIManager.setLookAndFeel(lf.getClassName());
+							if (contr == null) { // There is a desktop frame
+								SwingUtilities.updateComponentTreeUI(baseContainer);
+							} else { // Not a desktop frame, cycle on all views
+								for (final ModelViews<?> mv : contr.getModelsViews()) {
+									for (final View view : mv.getViews()) {
+										if (view instanceof Container) {
+											SwingUtilities.updateComponentTreeUI((Container) view);
 										}
 									}
 								}
-							} catch (Exception e) {
-								//e.printStackTrace();
-							} finally {
-								setCursor(Cursor.getDefaultCursor());
 							}
+						} catch (Exception e) {
+							//e.printStackTrace();
+						} finally {
+							setCursor(Cursor.getDefaultCursor());
 						}
-					});
-				}
+					}
+				});
 			});
 			bg.add(jMenuItem);
 			add(jMenuItem);

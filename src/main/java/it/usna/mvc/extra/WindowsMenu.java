@@ -1,7 +1,5 @@
 package it.usna.mvc.extra;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.TreeMap;
 
 import javax.swing.JCheckBoxMenuItem;
@@ -85,15 +83,13 @@ public class WindowsMenu extends JMenu {
 				jMenuItem = new JCheckBoxMenuItem(win.getViewShortName());
 			}
 			jMenuItem.setState(win.isSelected());
-			jMenuItem.addActionListener(new ActionListener() {
-		        public void actionPerformed(ActionEvent actionEvent) {
-		        	try {
-		        		win.setSelected(true);
-					} catch (Exception e) {
-						//e.printStackTrace();
-					}
-		        }
-		      });
+			jMenuItem.addActionListener(actionEvent -> {
+				try {
+					win.setSelected(true);
+				} catch (Exception e) {
+					//e.printStackTrace();
+				}
+			});
 			add(jMenuItem);
 		}
 	}

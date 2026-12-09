@@ -8,7 +8,6 @@ import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
 
-
 public class CommandsMap<K extends Enum<K>> extends EnumMap<K, Action> {
 	private static final long serialVersionUID = 1L;
 	private final Controller controller;

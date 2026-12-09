@@ -19,6 +19,7 @@ public class ImgController extends ControllerImpl<ImgModel> {
 	/**
 	 * Overridden to write property file
 	 */
+	@Override
 	public boolean closeApp() {
 		storeProperties();
 		return super.closeApp();
@@ -52,6 +53,7 @@ public class ImgController extends ControllerImpl<ImgModel> {
 	/**
 	 * Overridden to manage view selection bar and desktop title
 	 */
+	@Override
 	public void viewClosed(final View theView) {
 		super.viewClosed(theView);
 		desktop.getViewSelectionBar().removeView(theView);
@@ -64,6 +66,7 @@ public class ImgController extends ControllerImpl<ImgModel> {
 	/**
 	 * Overridden to manage view selection bar and desktop title
 	 */
+	@Override
 	public void viewGainedFocus(final View theView) {
 		desktop.getViewSelectionBar().viewSelected(theView, true);
 		desktop.setTitle(ImgApp.APP_NAME + " - " + theView.getViewName());
@@ -72,6 +75,7 @@ public class ImgController extends ControllerImpl<ImgModel> {
 	/**
 	 * Overridden to manage view selection bar
 	 */
+	@Override
 	public void viewLoosedFocus(final View theView) {
 		desktop.getViewSelectionBar().viewSelected(theView, false);
 	}

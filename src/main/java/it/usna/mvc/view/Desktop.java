@@ -37,7 +37,7 @@ public class Desktop<C extends Controller> extends MainWindow {
 
 	public ImageIcon getIcon() {
 		if(desktopIcon == null) {
-			desktopIcon =  new ImageIcon(Desktop.class.getResource(DEF_ICON));
+			desktopIcon = new ImageIcon(Desktop.class.getResource(DEF_ICON));
 		}
 		return desktopIcon;
 	}

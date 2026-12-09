@@ -104,6 +104,7 @@ public class ImgDesktopWindow extends Desktop<ImgController> {
 			jMenuItemOpen.addActionListener(event -> {
 				final JFileChooser chooser = new JFileChooser();
 			    chooser.addChoosableFileFilter(new FileNameExtensionFilter("gif Image (*.gif)", ".gif"));
+			    chooser.addChoosableFileFilter(new FileNameExtensionFilter("png Image (*.png)", ".png"));
 			    chooser.addChoosableFileFilter(new FileNameExtensionFilter("jpeg image (*.jpg, *.jpeg)", ".jpg", ".jpeg"));
 			    if(chooser.showOpenDialog(ImgDesktopWindow.this) == JFileChooser.APPROVE_OPTION) {
 			    	final ImgView win = controller.openModel(chooser.getSelectedFile().getAbsolutePath());
@@ -164,14 +165,14 @@ public class ImgDesktopWindow extends Desktop<ImgController> {
 		if (jMenuItemInfo == null) {
 			jMenuItemInfo = new JMenuItem();
 			jMenuItemInfo.setText("Info ...");
-			jMenuItemInfo.addActionListener(event -> {
+			jMenuItemInfo.addActionListener(event ->
 				JOptionPane.showMessageDialog(ImgDesktopWindow.this,
 					"<html><center><h1>" + ImgApp.APP_NAME + " " + ImgApp.VERSION + "</h1></center>" +
 							"<p><p><i>autore</i>: Antonio Flaccomio" +
 							"<br><i>e-mail</i>: aflaccomio@gmail.it" +
 							"<br><br>Questa applicazione fa uso della libreria <i>usna</i>.",
-							"Informazioni", JOptionPane.PLAIN_MESSAGE);
-			});
+							"Informazioni", JOptionPane.PLAIN_MESSAGE)
+			);
 		}
 		return jMenuItemInfo;
 	}
@@ -190,4 +191,4 @@ public class ImgDesktopWindow extends Desktop<ImgController> {
 	public void modelExists(final boolean exists) {
 		jMenuItemClose.setEnabled(exists);
 	}
-}  //  @jve:decl-index=0:visual-constraint="18,17"
+} //  @jve:decl-index=0:visual-constraint="18,17"

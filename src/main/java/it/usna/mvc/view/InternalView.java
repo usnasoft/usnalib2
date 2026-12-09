@@ -85,24 +85,29 @@ public abstract class InternalView<M extends Model> extends JInternalFrame imple
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 	}
 	
+	@Override
 	public void fireViewIconified() {
 		setTitle(getViewShortName());
 		controller.viewIconized(this);
 	}
 	
+	@Override
 	public void fireViewDeiconified() {
 		setTitle(getViewName());
 		controller.viewDeiconized(this);
 	}
 	
+	@Override
 	public void fireViewGainedFocus() {
 		controller.viewGainedFocus(this);
 	}
 	
+	@Override
 	public void fireViewLoosedFocus() {
 		controller.viewLoosedFocus(this);
 	}
 	
+	@Override
 	public void fireViewClosed() {
 		controller.viewClosed(this);
 	}
@@ -125,14 +130,17 @@ public abstract class InternalView<M extends Model> extends JInternalFrame imple
 		}
 	}
 	
+	@Override
 	public String getViewName() {
 		return /*model == null ? null :*/ model.getName();
 	}
 	
+	@Override
 	public String getViewShortName() {
 		return /*model == null ? null :*/ model.getShortName();
 	}
 	
+	@Override
 	public ImageIcon getIcon() {
 		if(viewIcon == null) {
 			viewIcon = new ImageIcon(InternalView.class.getResource(DEF_ICON));
@@ -145,19 +153,23 @@ public abstract class InternalView<M extends Model> extends JInternalFrame imple
 	 * and/or alter standard behavior.
 	 * @return false: please don't close.
 	 */
+	@Override
 	public boolean close() {
 		dispose();
 		return true;
 	}
 	
+	@Override
 	public int getIdentifier() {
 		return uniqueId;
 	}
 	
+	@Override
 	public Window getDialogParent() {
 		return (Window)SwingUtilities.getAncestorOfClass(Window.class, this);
 	}
 	
+	@Override
 	public void update(final Object sender, final Object msg) {
 	}
 }

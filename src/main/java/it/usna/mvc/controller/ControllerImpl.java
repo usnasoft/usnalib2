@@ -21,6 +21,7 @@ public class ControllerImpl<M extends Model> implements Controller {
 	 * Signal from view: override this method if useful
 	 * @param theView
 	 */
+	@Override
 	public void viewIconized(final View theView) {
 	}
 	
@@ -28,6 +29,7 @@ public class ControllerImpl<M extends Model> implements Controller {
 	 * Signal from view: override this method if useful
 	 * @param theView
 	 */
+	@Override
 	public void viewDeiconized(final View theView) {
 	}
 	
@@ -37,6 +39,7 @@ public class ControllerImpl<M extends Model> implements Controller {
 	 * override this method to change this behaviour.
 	 * @param theView
 	 */
+	@Override
 	public void viewGainedFocus(final View theView) {
 		final ModelViews<M> mv = find(theView);
 		if(mv != null) {  // maybe the model has been closed
@@ -50,6 +53,7 @@ public class ControllerImpl<M extends Model> implements Controller {
 	 * Signal from view: override this method if useful
 	 * @param theView
 	 */
+	@Override
 	public void viewLoosedFocus(final View theView) {
 	}
 	
@@ -59,6 +63,7 @@ public class ControllerImpl<M extends Model> implements Controller {
 	 * override this method to change this behaviour.
 	 * @param theView
 	 */
+	@Override
 	public void viewClosed(final View theView) {
 		final ModelViews<M> mv = find(theView);
 		if(mv != null) {  // maybe the model has been closed
@@ -195,6 +200,7 @@ public class ControllerImpl<M extends Model> implements Controller {
 	/**
 	 * Close all models and views
 	 */
+	@Override
 	public boolean closeApp() {
 		while(currentActive != null) {
 			if(closeCurrentModel() == false) {
@@ -263,6 +269,7 @@ public class ControllerImpl<M extends Model> implements Controller {
 	 * Send a message to the active view
 	 * @param msg
 	 */
+	@Override
 	public void signalTopmostView(final Object msg) {
 		currentActive.getCurrentView().update(this, msg);
 	}

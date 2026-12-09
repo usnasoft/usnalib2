@@ -35,13 +35,16 @@ public class EdModel extends ModelImpl {
 		docChanged = false;
 	}
 
+	@Override
 	public void close() {
 	}
 
+	@Override
 	public String getName() {
 		return docChanged ? fileName + " *": fileName;
 	}
 	
+	@Override
 	public String getShortName() {
 		final int pos = fileName.lastIndexOf(File.separatorChar);
 		if(pos > 1) {

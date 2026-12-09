@@ -18,13 +18,16 @@ public class ImgModel extends ModelImpl {
 		return new ImageIcon(fileName);
 	}
 
+	@Override
 	public void close() {
 	}
 
+	@Override
 	public String getName() {
 		return fileName;
 	}
 	
+	@Override
 	public String getShortName() {
 		final int pos = fileName.lastIndexOf(File.separatorChar);
 		if(pos > 1) {
