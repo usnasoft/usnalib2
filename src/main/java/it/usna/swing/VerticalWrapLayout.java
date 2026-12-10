@@ -30,7 +30,7 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 	 * alignment and a default 5-unit horizontal and vertical gap.
 	 */
 	public VerticalWrapLayout(Container target) {
-		super();
+		super(VAlign.CENTER, HAlign.CENTER, 5, 5);
 		listenJScrollPane(target);
 	}
 
@@ -43,7 +43,7 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 	 * @param align the alignment value
 	 */
 	public VerticalWrapLayout(Container target, VAlign align, HAlign hAalign) {
-		super(align, hAalign);
+		super(align, hAalign, 5, 5);
 		listenJScrollPane(target);
 	}
 
@@ -89,7 +89,7 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 	@Override
 	public Dimension minimumLayoutSize(Container target) {
 		Dimension minimum = layoutSize(target, false);
-		minimum.height -= (getVgap() + 1);
+		minimum.height -= (vgap + 1);
 		return minimum;
 	}
 
@@ -173,20 +173,8 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 	 */
 	private Dimension layoutSize(Container target, boolean preferred) {
 		Insets insets = target.getInsets();
-
-		Dimension dim;
 		Container scrollPane = SwingUtilities.getAncestorOfClass(JScrollPane.class, target);
-		if(scrollPane != null) {
-			dim = scrollPane.getSize();
-		} else {
-			dim = target.getSize();
-		}
-		//  Each row must fit with the height allocated to the container.
-		//  When the container height = 0, the preferred height of the container
-		//  has not yet been calculated so lets ask for the maximum.
-		if (dim.height == 0) {
-			dim.height = Integer.MAX_VALUE;
-		}
+		Dimension dim = (scrollPane != null) ? scrollPane.getSize() : target.getSize();
 		
 		int nmembers = target.getComponentCount();
 		int numVisible = 0;
@@ -209,7 +197,7 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 				maxWidth = 1;
 			}
 			int columns = (dim.width - hgap - insets.left - insets.right) / (maxWidth + hgap);
-			if(columns == 0) {
+			if(columns < 1) {
 				columns = 1;
 			}
 			dim.width = columns * (maxWidth + hgap) + insets.left + insets.right + hgap;
@@ -233,6 +221,12 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 			}
 			dim.height = maxH + (rows + 1) * vgap + insets.top + insets.bottom;
 		} else {
+			//  Each row must fit with the height allocated to the container.
+			//  When the container height = 0, the preferred height of the container
+			//  has not yet been calculated so lets ask for the maximum.
+			if (dim.height == 0) {
+				dim.height = Integer.MAX_VALUE;
+			}
 			Dimension max = new Dimension(0, 0);
 			for (int i = 0; i < nmembers; i++) {
 				Component m = target.getComponent(i);
@@ -244,15 +238,16 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 					if(d.height > max.height) {
 						max.height = d.height;
 					}
+					numVisible++;
 				}
 			}
 			int rows = (dim.height - vgap - insets.top - insets.bottom) / (max.height + hgap);
-			if(rows == 0) {
+			if(rows < 1) {
 				rows = 1;
 			}
 			dim.height = rows * (max.height + vgap) + insets.top + insets.bottom + vgap;
 
-			int columns = nmembers / rows;
+			int columns = numVisible / rows;
 			dim.width = columns * (max.width + hgap) + insets.left + insets.right + hgap;
 		}
 		return dim;
