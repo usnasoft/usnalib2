@@ -66,6 +66,10 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 	public void setPreferVerticalScrolling(boolean v) {
 		preferVericalScrolling = v;
 	}
+	
+	public boolean getPreferVerticalScrolling() {
+		return preferVericalScrolling;
+	}
 
 	/**
 	 * Returns the preferred dimensions for this layout given the
@@ -227,28 +231,29 @@ public class VerticalWrapLayout extends VerticalFlowLayout {
 			if (dim.height == 0) {
 				dim.height = Integer.MAX_VALUE;
 			}
-			Dimension max = new Dimension(0, 0);
+			int maxWidth = 0;
+			int maxHeight = 0;
 			for (int i = 0; i < nmembers; i++) {
 				Component m = target.getComponent(i);
 				if (m.isVisible()) {
 					Dimension d = preferred ? m.getPreferredSize() : m.getMinimumSize();
-					if(d.width > max.width) {
-						max.width = d.width;
+					if(d.width > maxWidth) {
+						maxWidth = d.width;
 					}
-					if(d.height > max.height) {
-						max.height = d.height;
+					if(d.height > maxHeight) {
+						maxHeight = d.height;
 					}
 					numVisible++;
 				}
 			}
-			int rows = (dim.height - vgap - insets.top - insets.bottom) / (max.height + hgap);
+			int rows = (dim.height - vgap - insets.top - insets.bottom) / (maxHeight + hgap);
 			if(rows < 1) {
 				rows = 1;
 			}
-			dim.height = rows * (max.height + vgap) + insets.top + insets.bottom + vgap;
+			dim.height = rows * (maxHeight + vgap) + insets.top + insets.bottom + vgap;
 
 			int columns = numVisible / rows;
-			dim.width = columns * (max.width + hgap) + insets.left + insets.right + hgap;
+			dim.width = columns * (maxWidth + hgap) + insets.left + insets.right + hgap;
 		}
 		return dim;
 	}
