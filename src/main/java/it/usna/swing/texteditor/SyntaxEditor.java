@@ -111,7 +111,7 @@ public class SyntaxEditor extends JTextPane {
 		final TabStop[] tabs = IntStream.range(1, 100).mapToObj(i -> new TabStop(width * i)).toArray(TabStop[]::new);
 		final TabSet tabSet = new TabSet(tabs);
 		StyleConstants.setTabSet(baseStyle, tabSet);
-		setParagraphAttributes(baseStyle, false);
+		doc.setParagraphAttributes(0, doc.getLength() + 1, baseStyle, false);
 	}
 
 	public void append(String str) {
