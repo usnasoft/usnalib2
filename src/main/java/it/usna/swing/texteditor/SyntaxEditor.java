@@ -33,7 +33,7 @@ import javax.swing.text.TabStop;
  */
 public class SyntaxEditor extends JTextPane {
 	private static final long serialVersionUID = 1L;
-	private final SimpleAttributeSet baseStyle;
+	private SimpleAttributeSet baseStyle;
 	protected DocumentListener docListener;
 	protected final StyledDocument doc;
 	protected ShadowUndoManager undoManager;
@@ -71,6 +71,15 @@ public class SyntaxEditor extends JTextPane {
 
 		doc.addDocumentListener(docListener);
 		setCaretColor(Color.black);
+	}
+	
+	public void setBaseStyle(SimpleAttributeSet baseStyle) {
+		this.baseStyle = baseStyle;
+//		analizeDocument(0, doc.getLength());
+	}
+
+	public SimpleAttributeSet getBaseStyle() {
+		return baseStyle;
 	}
 
 	@Override
