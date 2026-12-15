@@ -251,8 +251,7 @@ public class SyntaxEditor extends JTextPane {
 	}
 
 	private int analyzeSingleBlock(BlockSyntax block, String txt, int index, boolean findClose) {
-		if (block instanceof BlockSimpleSyntax) {
-			BlockSimpleSyntax blockDef = (BlockSimpleSyntax) block;
+		if (block instanceof BlockSimpleSyntax blockDef) {
 			String start = blockDef.init;
 			String end = blockDef.end;
 			String escape = blockDef.escape;
@@ -324,9 +323,10 @@ public class SyntaxEditor extends JTextPane {
 		return -1;
 	}
 
-	private int analyzeDelimitedKeys(String txt, int index) {
-		for (DelimitedKeywords k : delimited) {
-			if (index == 0 || (Character.isLetterOrDigit(txt.charAt(index - 1)) == false && txt.charAt(index - 1) != '_')) {
+	private int analyzeDelimitedKeys(final String txt, final int index) {
+		if (index == 0 || (Character.isLetterOrDigit(txt.charAt(index - 1)) == false && txt.charAt(index - 1) != '_')) {
+			for (DelimitedKeywords k : delimited) {
+				//if (index == 0 || (Character.isLetterOrDigit(txt.charAt(index - 1)) == false && txt.charAt(index - 1) != '_')) {
 				for (String keyword : k.keywords) {
 					if (txt.startsWith(keyword, index)) {
 						int adv = keyword.length();
@@ -337,6 +337,7 @@ public class SyntaxEditor extends JTextPane {
 					}
 				}
 			}
+			//}
 		}
 		return -1;
 	}
@@ -410,13 +411,5 @@ public class SyntaxEditor extends JTextPane {
 		}
 	}
 
-	private static class FoundBlock {
-		private final BlockSyntax blockDef;
-		private final int startPoint;
-
-		private FoundBlock(BlockSyntax block, int startPoint) {
-			this.blockDef = block;
-			this.startPoint = startPoint;
-		}
-	}
+	private record FoundBlock(BlockSyntax blockDef, int startPoint) {}
 }
